@@ -811,6 +811,46 @@ p {
   color: var(--color-white);
 }
 
+.footer-social {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  border-radius: 10px;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.footer-social a:hover {
+  background: var(--color-accent, #4a90d9);
+  color: var(--color-white);
+}
+
+.footer-social svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+@keyframes blinker {
+  0% { background-color: #0000; }
+  50% { background-color: #ff9; } /* Yellow flash */
+  100% { background-color: #0000; }
+}
+
+/* Apply animation when the div is the target */
+#social-links:target {
+  animation: blinker 1.5s ease-in 0.5s 3;
+}
+
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   margin-top: 2rem;

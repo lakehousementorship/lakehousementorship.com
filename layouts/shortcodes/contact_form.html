@@ -113,7 +113,7 @@ document.querySelectorAll("form").forEach((f) => {
     resultDiv.classList.add("form-fail")
     resultDiv.innerHTML = `
         <h3>Submission failed!</h3>
-        <p>Please try again tomorrow, when we will figure out the issue.</p>
+        <p>Sorry, this is an unexpected failure, please use our <a href="#social-links">social links below</a> to contact us.</p>
         <p><strong>Error:</strong> <pre style="overflow:auto;">${escape(error)}</pre></p>
     `;
   });

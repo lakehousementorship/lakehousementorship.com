@@ -15,6 +15,12 @@ disableKinds = ['taxonomy', 'term']
   location = "Clermont, FL (Orlando Area)"
   footer_description = "Premium one-on-one mentorship that blends tech mastery, hands-on making, and life wisdom. Based at a serene lakehouse in Clermont, FL."
 
+[params.social]
+  github = "https://github.com/lakehousementorship"
+  facebook = "https://www.facebook.com/lakehousementorship"
+  instagram = "https://www.instagram.com/lakehousementorshipllc"
+
+
 [menu]
   [[menu.main]]
     name = "About"
