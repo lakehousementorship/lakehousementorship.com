@@ -7,9 +7,9 @@
   </linearGradient>
  </defs>
  <rect width="800" height="240" rx="16" fill="url(#priceBg)"/>
- <g transform="translate(200,30)">
+ <g transform="translate(200,24)">
   <rect x="-80" y="10" width="160" height="120" rx="12" fill="#fff" stroke="#c4a95a" stroke-width="2"/>
-  <rect x="-49.18" y="72.375" width="99.204" height="16.893" rx="2.1905" fill="#007f07" stop-color="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5"/>
+  <rect x="-49.2" y="72.4" width="99.2" height="16.9" rx="2.19" fill="#007f07" stop-color="#000000" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5"/>
   <rect x="-30" y="40" width="60" height="45" rx="2" fill="#d4b96a"/>
   <polygon points="38 40 -38 40 0 18" fill="#7a5c3e"/>
   <rect x="-50" y="85" width="100" height="18" rx="4" fill="#5a9fca"/>
@@ -21,10 +21,13 @@
   <path d="m-40 48q10-12 20-2" fill="#43a047" stroke="#2e7d32" stroke-width="1.5">
    <animateTransform attributeName="transform" dur="5s" repeatCount="indefinite" type="rotate" values="0,-48,50;-2,-48,50;1,-48,50;0,-48,50"/>
   </path>
-  <text y="150" fill="#2c3e50" font-family="'Playfair Display', serif" font-size="14px" font-weight="600" text-anchor="middle">In-Person</text>
-  <text y="168" fill="#d4a017" font-family="Inter, sans-serif" font-size="18px" font-weight="700" text-anchor="middle">$600/day</text>
+  <g text-anchor="middle">
+   <text y="150" fill="#2c3e50" font-family="'Playfair Display', serif" font-size="14px" font-weight="600">In-Person</text>
+   <text y="168" fill="#d4a017" font-family="Inter, sans-serif" font-size="18px" font-weight="700">$600/day</text>
+   <text y="180" fill="#d4a017" font-family="Inter, sans-serif" font-size="12px" font-weight="700"><tspan fill="#767676" font-size="12px">$75/h</tspan></text>
+  </g>
  </g>
- <g transform="translate(600,30)">
+ <g transform="translate(600,24)">
   <rect x="-80" y="10" width="160" height="120" rx="12" fill="#fff" stroke="#1976d2" stroke-width="2"/>
   <rect x="-40" y="37" width="80" height="55" rx="4" fill="#333"/>
   <rect x="-36" y="41" width="72" height="47" rx="2" fill="#85c3e8"/>
@@ -43,10 +46,13 @@
   <rect x="12" y="52" width="14" height="2" rx="1" fill="#4caf50" opacity=".4"/>
   <rect x="-8" y="92" width="16" height="6" rx="1" fill="#444"/>
   <rect x="-20" y="98" width="40" height="4" rx="2" fill="#555"/>
-  <text y="150" fill="#2c3e50" font-family="'Playfair Display', serif" font-size="14px" font-weight="600" text-anchor="middle">Online</text>
-  <text y="168" fill="#1976d2" font-family="Inter, sans-serif" font-size="18px" font-weight="700" text-anchor="middle">$200/session</text>
+  <g text-anchor="middle">
+   <text y="150" fill="#2c3e50" font-family="'Playfair Display', serif" font-size="14px" font-weight="600">Online</text>
+   <text y="168" fill="#1976d2" font-family="Inter, sans-serif" font-size="18px" font-weight="700">$200/session</text>
+   <text y="180" fill="#767676" font-family="Inter, sans-serif" font-size="12px" font-weight="700">$100/h</text>
+  </g>
  </g>
- <g transform="translate(400,100)">
+ <g transform="translate(400,94)">
   <circle r="20" fill="#fff" stroke="#e8dcc0" stroke-width="2"/>
   <text y="5" fill="#6b6b6b" font-family="'Playfair Display', serif" font-size="14px" font-weight="600" text-anchor="middle">or</text>
  </g>

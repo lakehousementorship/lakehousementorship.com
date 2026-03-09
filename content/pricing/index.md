@@ -13,7 +13,7 @@ Your child's future is priceless — and that's why Lakehouse Mentorship is an i
 ## Personal In-Person Mentorship
 *The Premium Lakehouse Experience*
 
-**$600 per full day (8 hours)** | **$3,000 for a 5-day immersion week**
+**$75/h, $600 per full day (8 hours)** | **$3,000 for a 5-day immersion week**
 
 This is the flagship experience — full-day immersion at the lakehouse where your child is surrounded by tools, technology, creativity, and hands-on learning.
 
@@ -35,7 +35,7 @@ This is the flagship experience — full-day immersion at the lakehouse where yo
 ## Online Mentorship
 *The Flexible Remote Plan*
 
-**$200 per 2-hour session** | **$1,500 for 8-session monthly package**
+**$100/h, $200 per 2-hour session** | **$1,500 for 8-session monthly package**
 
 For families who aren't local to central Florida or want a lighter touch, the online plan delivers focused, project-based mentorship through video calls.
 
