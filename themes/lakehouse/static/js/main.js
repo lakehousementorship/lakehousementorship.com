@@ -74,14 +74,16 @@ document.addEventListener('DOMContentLoaded', function () {
     tip.addEventListener('mouseenter', function () {
       var box = tip.querySelector('.lh-tip-box');
       if (!box) return;
+      // Do not process already checked elements
+      if (box.classList.contains('tip-left') || box.classList.contains('tip-right')) return;
       // Reset classes
-      box.classList.remove('tip-left', 'tip-right');
+      //box.classList.remove('tip-left', 'tip-right');
       // Check position after a frame
       requestAnimationFrame(function () {
         var rect = box.getBoundingClientRect();
-        if (rect.left < 8) {
+        if (rect.left < -30) {
           box.classList.add('tip-left');
-        } else if (rect.right > window.innerWidth - 8) {
+        } else if (rect.right > window.innerWidth - 100) {
           box.classList.add('tip-right');
         }
       });
