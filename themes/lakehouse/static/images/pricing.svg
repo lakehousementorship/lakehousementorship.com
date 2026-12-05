@@ -23,7 +23,7 @@
   </path>
   <g text-anchor="middle">
    <text y="150" fill="#2c3e50" font-family="'Playfair Display', serif" font-size="14px" font-weight="600">In-Person</text>
-   <text y="168" fill="#d4a017" font-family="Inter, sans-serif" font-size="18px" font-weight="700">$600/day</text>
+   <text y="168" fill="#d4a017" font-family="Inter, sans-serif" font-size="18px" font-weight="700">$75/hour</text>
    <text y="180" fill="#d4a017" font-family="Inter, sans-serif" font-size="12px" font-weight="700"><tspan fill="#767676" font-size="12px">$75/h</tspan></text>
   </g>
  </g>

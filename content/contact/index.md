@@ -1,7 +1,7 @@
 ---
 title: "Get Started"
 subtitle: "Let's see if Lakehouse Mentorship is right for your family"
-description: "Contact Sergei Parshev to learn more about Lakehouse Mentorship. Schedule a family dinner, ask questions, or claim your founding family spot."
+description: "Contact Sergei Parshev to learn more about Lakehouse Mentorship. Schedule an intro call, ask questions, or claim your founding family spot."
 ---
 
 ## The First Step Is a Conversation
@@ -39,7 +39,10 @@ If the connection clicks, we'll design a mentorship plan tailored to your child 
 <img src="/images/faq.svg" alt="Frequently Asked Questions" class="content-illustration" loading="lazy">
 
 **"My child has no interests at all — can you still help?"**
-Absolutely. In fact, that's often where the most dramatic transformations happen. Kids aren't lazy — they're unmotivated. Give them the right environment and a mentor who genuinely cares, and watch what happens.
+Often, yes. Kids who seem uninterested usually just haven't found the thing that clicks yet. A new environment, real tools, and zero pressure can change that — and the first meeting costs nothing, so it's easy to find out.
+
+**"Can I stay during the sessions?"**
+Yes — every session, for as long as you like, at no extra charge. Many families never do drop-off, and that's completely fine. More on the [Safety & Parents](/safety/) page.
 
 **"Is my child too young / too old?"**
 I prefer to work with ages 11-17, but I'm flexible. If your child is mature for their age or a late bloomer, let's talk.
@@ -52,4 +55,4 @@ No hard feelings. Meeting with a family exists specifically to make sure there's
 
 ---
 
-*Spots are limited by design. If you're interested, don't wait — reach out today.*
+*I work with only a few families at a time, so each one gets my full attention.*

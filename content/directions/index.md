@@ -8,11 +8,25 @@ Every child is different. That's why Lakehouse Mentorship doesn't follow a one-s
 
 ---
 
+## Start From Any Interest
+
+Your child doesn't need to be "into tech" to begin. Most projects start with something they already love:
+
+- **Loves Lego?** Design and 3D-print the piece Lego doesn't make.
+- **Loves games?** Build a custom controller, or find out how the physics inside the game really works.
+- **Loves music?** Build a MIDI controller, or light up a piano with LEDs.
+- **Loves animals or the outdoors?** Build a sensor that tracks weather, water, or wildlife.
+- **Loves history?** Rebuild a historical machine — a telegraph, a cipher wheel, a catapult — and discover why it worked.
+
+Looking for something more concrete? See the [programs](/programs/) families can choose from.
+
+---
+
 ## 1. IT & Tech Mastery
 
 <img src="/images/directions-it-tech.svg" alt="IT & Tech Mastery — coding, security, AI, and more" class="content-illustration" loading="lazy">
 
-**For the future builders, hackers, and digital creators.**
+**For the future builders, problem-solvers, and digital creators.**
 
 In a world increasingly driven by technology, deep tech fluency isn't optional — it's essential. But it shouldn't feel like school. At the lakehouse, we learn by *building*.
 
@@ -21,13 +35,13 @@ In a world increasingly driven by technology, deep tech fluency isn't optional �
 - Modern programming languages and software architecture
 - Web, mobile, and desktop application development
 - DevOps practices, automation tools, and cloud infrastructure
-- Security fundamentals and ethical hacking
-- Cryptocurrency theory, P2P systems, and blockchain basics
+- Security fundamentals and defensive cybersecurity (practiced only on our own lab equipment)
+- Cryptography, peer-to-peer systems, and how blockchains work
 - AI integration and working with modern AI tools
 - Open-source contributions and real-world code reviews
-- Gainig experience and preparing for real company environments
+- Gaining experience and preparing for real company environments
 
-**Example projects:** Build a personal website from scratch, create a Telegram bot, set up a secure home server, contribute to an open-source project, build your first crypto wallet.
+**Example projects:** Build a personal website from scratch, create a Telegram bot, set up a secure home server, contribute to an open-source project, build your own password manager.
 
 ---
 
@@ -81,7 +95,7 @@ Music isn't just art — it's fine motor skills, math, focus, timing, teamwork, 
 
 **What we cover:**
 - Electric and acoustic guitar basics to intermediate
-- Music theory fundamentals (enough to be dangerous)
+- Music theory fundamentals (enough to start writing your own songs)
 - Recording: DAWs, microphones, and production basics
 - Sequencers and electronic music creation
 - Band formation, rehearsal discipline, and collaboration
@@ -97,12 +111,12 @@ Music isn't just art — it's fine motor skills, math, focus, timing, teamwork, 
 
 **For turning curiosity into real-world action.**
 
-The most valuable skills aren't always technical. This direction focuses on the mindset, communication, and hustle that turn ideas into reality.
+The most valuable skills aren't always technical. This direction focuses on the mindset, communication, and initiative that turn ideas into reality.
 
 **What we cover:**
-- **Entrepreneurship**: Idea validation, no-code startups, crypto ventures, building a pitch
+- **Entrepreneurship**: Idea validation, no-code products, building a pitch
 - **Soft skills**: Communication, negotiation, failure resilience, goal-setting
-- **Outdoor adventure**: Drone flying, nature exploration, survival basics
+- **Outdoor adventure**: Drone flying, nature exploration, outdoor skills
 - **Mindset work**: Growth mindset, dealing with setbacks, healthy discipline
 - **Cultural bridge**: Optional Russian language learning in a native environment
 

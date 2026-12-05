@@ -8,12 +8,14 @@ disableKinds = ['taxonomy', 'term']
 
 [params]
   author = "Sergei Parshev"
-  description = "Premium one-on-one mentorship for the next generation — blending tech mastery, life skills, and curiosity at a serene lakehouse in Clermont, FL."
+  description = "Hands-on, one-on-one mentorship for curious kids ages 11-17 — real tools, real projects, and parents always welcome. Homeschool-friendly workshop on a lake in Clermont, FL."
   tagline = "Igniting curiosity. Building futures. One young mind at a time."
   hero_cta_text = "Discover Your Child's Potential"
   hero_cta_link = "#about"
   location = "Clermont, FL (Orlando Area)"
-  footer_description = "Premium one-on-one mentorship that blends tech mastery, hands-on making, and life wisdom. Based at a serene lakehouse in Clermont, FL."
+  footer_description = "Hands-on, one-on-one mentorship that blends tech, making, and life skills — with parents always welcome. Based at a lakehouse workshop in Clermont, FL."
+  # Set to true once there are real testimonials to show on the home page
+  show_feedback = false
 
 [params.social]
   github = "https://github.com/lakehousementorship"
@@ -35,6 +37,10 @@ disableKinds = ['taxonomy', 'term']
     url = "/directions/"
     weight = 20
   [[menu.main]]
+    name = "Safety"
+    url = "/safety/"
+    weight = 25
+  [[menu.main]]
     name = "Pricing"
     url = "/pricing/"
     weight = 30
@@ -55,6 +61,14 @@ disableKinds = ['taxonomy', 'term']
     name = "Directions"
     url = "/directions/"
     weight = 20
+  [[menu.footer]]
+    name = "Programs"
+    url = "/programs/"
+    weight = 22
+  [[menu.footer]]
+    name = "Safety & Parents"
+    url = "/safety/"
+    weight = 25
   [[menu.footer]]
     name = "Pricing"
     url = "/pricing/"
