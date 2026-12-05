@@ -1,0 +1,175 @@
+{{/* Price calculator. Rates come from [params.pricing] in hugo.toml, so prices are changed in one place. */}}
+{{ $p := site.Params.pricing }}
+<div class="price-calc" id="calculator"
+     data-hourly="{{ $p.hourly }}"
+     data-family-hourly="{{ $p.family_hourly }}"
+     data-sibling-discount="{{ $p.sibling_discount }}"
+     data-online-hourly="{{ $p.online_hourly }}"
+     data-online-package="{{ $p.online_package }}"
+     data-online-package-sessions="{{ $p.online_package_sessions }}"
+     data-online-package-hours="{{ $p.online_package_hours }}"
+     data-founding-discount="{{ $p.founding_discount }}">
+
+  <div class="price-calc-controls">
+    <fieldset class="price-calc-group">
+      <legend>Format</legend>
+      <div class="price-calc-options">
+        <label><input type="radio" name="pc-format" value="inperson" checked><span>In person at the workshop</span></label>
+        <label><input type="radio" name="pc-format" value="online"><span>Online</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="price-calc-group" data-pc-show="inperson">
+      <legend>Who is coming</legend>
+      <div class="price-calc-options">
+        <label><input type="radio" name="pc-kids" value="one" checked><span>One child</span></label>
+        <label><input type="radio" name="pc-kids" value="together"><span>Two siblings together</span></label>
+        <label><input type="radio" name="pc-kids" value="separate"><span>Two siblings, separate sessions</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="price-calc-group" data-pc-show="inperson">
+      <legend>Session length</legend>
+      <div class="price-calc-options">
+        <label><input type="radio" name="pc-hours-inperson" value="2" checked><span>2 hours</span></label>
+        <label><input type="radio" name="pc-hours-inperson" value="3"><span>3 hours</span></label>
+        <label><input type="radio" name="pc-hours-inperson" value="4"><span>4 hours</span></label>
+        <label><input type="radio" name="pc-hours-inperson" value="8"><span>Full day (8 hours)</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="price-calc-group" data-pc-show="online" hidden>
+      <legend>Session length</legend>
+      <div class="price-calc-options">
+        <label><input type="radio" name="pc-hours-online" value="1"><span>1 hour</span></label>
+        <label><input type="radio" name="pc-hours-online" value="2" checked><span>2 hours</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="price-calc-group" data-pc-show="inperson">
+      <legend>How often</legend>
+      <div class="price-calc-options">
+        <label><input type="radio" name="pc-freq-inperson" value="once"><span>Just one session</span></label>
+        <label><input type="radio" name="pc-freq-inperson" value="biweekly" checked><span>Every other week</span></label>
+        <label><input type="radio" name="pc-freq-inperson" value="weekly"><span>Every week</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="price-calc-group" data-pc-show="online" hidden>
+      <legend>How often</legend>
+      <div class="price-calc-options">
+        <label><input type="radio" name="pc-freq-online" value="once"><span>Just one session</span></label>
+        <label><input type="radio" name="pc-freq-online" value="weekly" checked><span>Every week</span></label>
+        <label><input type="radio" name="pc-freq-online" value="twice"><span>Twice a week</span></label>
+      </div>
+    </fieldset>
+
+    <label class="price-calc-check">
+      <input type="checkbox" id="pc-founding">
+      <span>Founding family offer: {{ mul $p.founding_discount 100 }}% off the first month</span>
+    </label>
+  </div>
+
+  <div class="price-calc-result" aria-live="polite">
+    <p class="price-calc-label" data-pc="label">Per session</p>
+    <p class="price-calc-total" data-pc="total">&mdash;</p>
+    <dl class="price-calc-lines" data-pc="lines"></dl>
+    <p class="price-calc-note">An estimate, not a quote. The intro call and the family meet-up are free, and parents are welcome at every session at no extra charge. <a href="/contact/">Ask about your situation</a>.</p>
+    <noscript><p class="price-calc-note">The calculator needs JavaScript. All rates are listed on this page.</p></noscript>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('calculator');
+  if (!root) { return; }
+  var d = root.dataset;
+  var P = {
+    hourly: +d.hourly, family: +d.familyHourly, sibling: +d.siblingDiscount,
+    online: +d.onlineHourly, pkg: +d.onlinePackage, pkgSessions: +d.onlinePackageSessions,
+    pkgHours: +d.onlinePackageHours, founding: +d.foundingDiscount
+  };
+  var PER_MONTH = { once: 0, biweekly: 2, weekly: 4, twice: 8 };
+
+  function money(n) {
+    var cents = Math.round(n * 100) % 100 !== 0;
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 });
+  }
+
+  // Pure calculation: options in, numbers and labels out.
+  function estimate(o) {
+    var r = { sessionLabel: 'Per session', packageSaving: 0 };
+    if (o.format === 'online') {
+      r.rate = money(P.online) + ' per hour';
+      r.perSession = P.online * o.hours;
+    } else if (o.kids === 'together') {
+      r.rate = money(P.family) + ' per hour for both children';
+      r.perSession = P.family * o.hours;
+    } else if (o.kids === 'separate') {
+      r.rate = money(P.hourly) + ' per hour, ' + Math.round(P.sibling * 100) + '% off for the second child';
+      r.perSession = P.hourly * o.hours * (2 - P.sibling);
+      r.sessionLabel = 'Per pair of sessions';
+      r.each = true;
+    } else {
+      r.rate = money(P.hourly) + ' per hour';
+      r.perSession = P.hourly * o.hours;
+    }
+    r.sessions = PER_MONTH[o.freq] || 0;
+    r.perMonth = r.sessions ? r.perSession * r.sessions : null;
+    if (o.format === 'online' && r.sessions === P.pkgSessions && o.hours === P.pkgHours && P.pkg < r.perMonth) {
+      r.packageSaving = r.perMonth - P.pkg;
+      r.perMonth = P.pkg;
+    }
+    r.discounted = o.founding ? (r.perMonth === null ? r.perSession : r.perMonth) * (1 - P.founding) : null;
+    return r;
+  }
+
+  function checked(name) {
+    var el = root.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : null;
+  }
+
+  function line(list, term, value) {
+    var row = document.createElement('div');
+    var dt = document.createElement('dt');
+    var dd = document.createElement('dd');
+    dt.textContent = term;
+    dd.textContent = value;
+    row.appendChild(dt);
+    row.appendChild(dd);
+    list.appendChild(row);
+  }
+
+  function update() {
+    var format = checked('pc-format');
+    root.querySelectorAll('[data-pc-show]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-pc-show') !== format;
+    });
+    var r = estimate({
+      format: format,
+      kids: checked('pc-kids'),
+      hours: +checked('pc-hours-' + format),
+      freq: checked('pc-freq-' + format),
+      founding: root.querySelector('#pc-founding').checked
+    });
+
+    root.querySelector('[data-pc="label"]').textContent = r.sessionLabel;
+    root.querySelector('[data-pc="total"]').textContent = money(r.perSession);
+
+    var list = root.querySelector('[data-pc="lines"]');
+    list.textContent = '';
+    line(list, 'Rate', r.rate);
+    if (r.perMonth !== null) {
+      var term = r.packageSaving
+        ? 'Per month (' + r.sessions + '-session package, saves ' + money(r.packageSaving) + ')'
+        : 'Per month (' + r.sessions + (r.each ? ' sessions each)' : ' sessions)');
+      line(list, term, money(r.perMonth));
+    }
+    if (r.discounted !== null) {
+      line(list, r.perMonth === null ? 'This session with the founding offer' : 'First month with the founding offer', money(r.discounted));
+    }
+  }
+
+  root.addEventListener('change', update);
+  update();
+})();
+</script>

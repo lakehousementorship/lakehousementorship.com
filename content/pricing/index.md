@@ -19,6 +19,14 @@ There are no contracts and no long-term commitments. Start small, and continue o
 
 ---
 
+## Estimate Your Cost
+
+Pick what fits your family and see what a session and a month would cost.
+
+{{< price_calculator >}}
+
+---
+
 ## Workshop Sessions
 *In person at the lakehouse — where most families start*
 

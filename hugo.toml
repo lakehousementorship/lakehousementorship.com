@@ -17,6 +17,18 @@ disableKinds = ['taxonomy', 'term']
   # Set to true once there are real testimonials to show on the home page
   show_feedback = false
 
+# Rates used by the price calculator (layouts/shortcodes/price_calculator.html).
+# The text of the pricing pages states the same numbers; change both together.
+[params.pricing]
+  hourly = 75                  # in person, one child, per hour
+  family_hourly = 100          # in person, two siblings in one session, per hour for both
+  sibling_discount = 0.15      # second child in separate sessions
+  online_hourly = 100          # online, per hour
+  online_package = 1500        # online monthly package
+  online_package_sessions = 8  # sessions in the package (2 per week)
+  online_package_hours = 2     # length of a package session
+  founding_discount = 0.20     # founding family offer, first month
+
 [params.social]
   github = "https://github.com/lakehousementorship"
   facebook = "https://www.facebook.com/lakehousementorship"
