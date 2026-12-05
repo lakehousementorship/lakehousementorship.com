@@ -1,4 +1,4 @@
-{{/* Price calculator. Rates come from [params.pricing] in hugo.toml, so prices are changed in one place. */}}
+{{/* Price calculator. Rates and optional extras come from [params.pricing] in hugo.toml, so prices are changed in one place. */}}
 {{ $p := site.Params.pricing }}
 <div class="price-calc" id="calculator"
      data-hourly="{{ $p.hourly }}"
@@ -64,9 +64,23 @@
       </div>
     </fieldset>
 
-    <label class="price-calc-check">
+    {{ with $p.addons }}
+    <fieldset class="price-calc-group">
+      <legend>Optional extras</legend>
+      <div class="price-calc-extras">
+        {{ range . }}
+        <label class="price-calc-check" data-pc-show="{{ .formats }}" title="{{ .note }}">
+          <input type="checkbox" data-pc-addon="{{ .id }}" data-price="{{ .price }}" data-unit="{{ .unit }}">
+          <span>{{ .name }} <span class="price-calc-price">+${{ .price }}{{ if eq .unit "hour" }} per hour{{ else if eq .unit "session" }} per session{{ else }} one time{{ end }}</span></span>
+        </label>
+        {{ end }}
+      </div>
+    </fieldset>
+    {{ end }}
+
+    <label class="price-calc-check" data-pc-show="both">
       <input type="checkbox" id="pc-founding">
-      <span>Founding family offer: {{ mul $p.founding_discount 100 }}% off the first month</span>
+      <span>Founding family offer: {{ mul $p.founding_discount 100 }}% off the first month's tuition</span>
     </label>
   </div>
 
@@ -97,29 +111,50 @@
 
   // Pure calculation: options in, numbers and labels out.
   function estimate(o) {
-    var r = { sessionLabel: 'Per session', packageSaving: 0 };
+    var r = { sessionLabel: 'Per session', packageSaving: 0, each: false };
     if (o.format === 'online') {
       r.rate = money(P.online) + ' per hour';
-      r.perSession = P.online * o.hours;
+      r.tuition = P.online * o.hours;
     } else if (o.kids === 'together') {
       r.rate = money(P.family) + ' per hour for both children';
-      r.perSession = P.family * o.hours;
+      r.tuition = P.family * o.hours;
     } else if (o.kids === 'separate') {
       r.rate = money(P.hourly) + ' per hour, ' + Math.round(P.sibling * 100) + '% off for the second child';
-      r.perSession = P.hourly * o.hours * (2 - P.sibling);
+      r.tuition = P.hourly * o.hours * (2 - P.sibling);
       r.sessionLabel = 'Per pair of sessions';
       r.each = true;
     } else {
       r.rate = money(P.hourly) + ' per hour';
-      r.perSession = P.hourly * o.hours;
+      r.tuition = P.hourly * o.hours;
     }
+
+    // Extras: per hour and per session ones repeat with every session; "once" ones are charged one time.
+    var visits = r.each ? 2 : 1;
+    r.extrasPerSession = 0;
+    r.extrasOnce = 0;
+    (o.addons || []).forEach(function (a) {
+      if (a.unit === 'hour') { r.extrasPerSession += a.price * o.hours * visits; }
+      else if (a.unit === 'session') { r.extrasPerSession += a.price * visits; }
+      else { r.extrasOnce += a.price; }
+    });
+    r.perSession = r.tuition + r.extrasPerSession;
+
     r.sessions = PER_MONTH[o.freq] || 0;
-    r.perMonth = r.sessions ? r.perSession * r.sessions : null;
-    if (o.format === 'online' && r.sessions === P.pkgSessions && o.hours === P.pkgHours && P.pkg < r.perMonth) {
-      r.packageSaving = r.perMonth - P.pkg;
-      r.perMonth = P.pkg;
+    var monthTuition = r.sessions ? r.tuition * r.sessions : null;
+    if (o.format === 'online' && r.sessions === P.pkgSessions && o.hours === P.pkgHours && P.pkg < monthTuition) {
+      r.packageSaving = monthTuition - P.pkg;
+      monthTuition = P.pkg;
     }
-    r.discounted = o.founding ? (r.perMonth === null ? r.perSession : r.perMonth) * (1 - P.founding) : null;
+    r.perMonth = monthTuition === null ? null : monthTuition + r.extrasPerSession * r.sessions;
+
+    // The founding offer discounts tuition only.
+    if (o.founding) {
+      r.discounted = monthTuition === null
+        ? r.tuition * (1 - P.founding) + r.extrasPerSession
+        : monthTuition * (1 - P.founding) + r.extrasPerSession * r.sessions;
+    } else {
+      r.discounted = null;
+    }
     return r;
   }
 
@@ -142,14 +177,24 @@
   function update() {
     var format = checked('pc-format');
     root.querySelectorAll('[data-pc-show]').forEach(function (el) {
-      el.hidden = el.getAttribute('data-pc-show') !== format;
+      var show = el.getAttribute('data-pc-show');
+      el.hidden = show !== 'both' && show !== format;
     });
+
+    var addons = [];
+    root.querySelectorAll('input[data-pc-addon]').forEach(function (el) {
+      if (el.checked && !el.closest('label').hidden) {
+        addons.push({ price: +el.dataset.price, unit: el.dataset.unit });
+      }
+    });
+
     var r = estimate({
       format: format,
       kids: checked('pc-kids'),
       hours: +checked('pc-hours-' + format),
       freq: checked('pc-freq-' + format),
-      founding: root.querySelector('#pc-founding').checked
+      founding: root.querySelector('#pc-founding').checked,
+      addons: addons
     });
 
     root.querySelector('[data-pc="label"]').textContent = r.sessionLabel;
@@ -158,6 +203,10 @@
     var list = root.querySelector('[data-pc="lines"]');
     list.textContent = '';
     line(list, 'Rate', r.rate);
+    if (r.extrasPerSession) {
+      line(list, 'Tuition', money(r.tuition));
+      line(list, 'Extras', money(r.extrasPerSession));
+    }
     if (r.perMonth !== null) {
       var term = r.packageSaving
         ? 'Per month (' + r.sessions + '-session package, saves ' + money(r.packageSaving) + ')'
@@ -166,6 +215,9 @@
     }
     if (r.discounted !== null) {
       line(list, r.perMonth === null ? 'This session with the founding offer' : 'First month with the founding offer', money(r.discounted));
+    }
+    if (r.extrasOnce) {
+      line(list, 'One-time extras', money(r.extrasOnce));
     }
   }
 

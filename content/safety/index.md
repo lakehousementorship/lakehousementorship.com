@@ -28,12 +28,18 @@ Inviting a new adult into your child's life is a big decision, and you should fe
 - I don't message kids privately. Questions between sessions come through a parent, or in a group chat that includes one.
 - After each session you get notes and photos of what we did.
 - Photos of your child are taken only with your permission, and never posted publicly without your written consent.
+- The workshop has cameras. They record a session only if you have agreed to it in writing beforehand, and you can ask to see or delete the footage at any time.
 
 ## Tools and the Workshop
 
 - Every new tool starts with a safety briefing and a demonstration.
 - Safety gear — eye protection, gloves, hearing protection where needed — is provided and required.
 - Power tools, soldering irons, and anything hot, sharp, or fast are used only under my direct, hands-on supervision. Some tools I operate myself while your child watches, depending on age and experience.
+- Welding and metal cutting are offered only to students 14 and older, with a parent's written permission, in full protective gear, and with me at their side the whole time.
+- Electrical wiring is practiced on a bench-top training board, never on live household wiring.
+- Concentrated pool chemicals are handled by me only; students test the water and do the math.
+- Cars are lifted and set on stands by me only, and the electric car's high-voltage system is looked at, never opened.
+- Drones are flown outdoors, away from people, and only with your permission.
 - Nobody is ever pushed to use a tool they're not comfortable with.
 - A fire extinguisher and a first-aid kit are always within reach.
 

@@ -1492,6 +1492,31 @@ input:valid {
   color: var(--color-text-light);
 }
 
+.price-calc-extras {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.price-calc-price {
+  color: var(--color-text-light);
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.price-calc-controls > .price-calc-check {
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.addons-list li {
+  margin-bottom: 0.9rem;
+}
+
+.addons-scope {
+  color: var(--color-text-light);
+  font-size: 0.9em;
+}
+
 @media (max-width: 768px) {
   .price-calc {
     grid-template-columns: minmax(0, 1fr);

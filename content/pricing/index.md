@@ -88,15 +88,22 @@ For families who aren't local to central Florida or want a lighter touch, the on
 
 Have something specific in mind? Every family is different, and I'm happy to design a custom mentorship plan that fits your needs and schedule.
 
-**Available options:**
-- Easy Start Session - Initial low-pressure intro at your home or a public spot (e.g., library). <br/><b>$400 for 4 hours</b> - ideal for building trust before lakehouse days
-- Sibling Bundle - <b>15% off</b> separate sessions for a second child from the same family. <br/>Siblings who share one session use the family rate above: <b>$100 per hour for both</b>
-- Progress Tracker App - Digital dashboard for updates and photos. <br/><b>+$50</b> per package - track growth easily
+**Sibling Bundle:** <b>15% off</b> separate sessions for a second child from the same family. Siblings who share one session use the family rate above: <b>$100 per hour for both</b>.
 
 **Examples of custom arrangements:**
 - Weekend workshops (Saturday intensives)
 - Multi-week focused programs (e.g., "Build a drone from scratch in 3 weeks")
 - Sibling sessions, where each child works on their own project side by side
+
+---
+
+## Optional Extras {#extras}
+
+Everything a family needs is already in the hourly rate. Staying for sessions, session notes with photos, and questions between sessions are always free. The extras below are for families who want more, and none of them is required.
+
+{{< addons_list >}}
+
+You can add any of these in the [calculator](#calculator) above. The founding family offer applies to tuition.
 
 ---
 

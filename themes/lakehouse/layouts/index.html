@@ -272,10 +272,12 @@
         </div>
         <div class="pricing-body">
           <ul>
-            <li><span class="lh-tip">Easy Start Session<span class="lh-tip-box"><strong>Easy Start Session</strong>Initial low-pressure intro in your home or a public spot (e.g., library). <br/><b>$400 for 4 hours</b> — ideal for building trust before lakehouse days.</span></span></li>
             <li><span class="lh-tip">Family Sessions<span class="lh-tip-box"><strong>Family Sessions</strong>Two siblings sharing one session: <b>$100/hour</b> for both. <br/>Separate sessions for a second child: <b>15% off</b>.</span></span></li>
-            <li><span class="lh-tip">Progress Tracker App<span class="lh-tip-box"><strong>Progress Tracker App</strong>Digital dashboard for updates and photos. <br/><b>+$50</b> per package — track growth easily.</span></span></li>
+            {{ range where site.Params.pricing.addons "featured" true }}
+            <li><span class="lh-tip">{{ .name }}<span class="lh-tip-box"><strong>{{ .name }}</strong>{{ .note }} <br/><b>+${{ .price }}{{ if eq .unit "hour" }} per hour{{ else if eq .unit "session" }} per session{{ else }}, one time{{ end }}</b></span></span></li>
+            {{ end }}
             <li>Weekend workshops and multi-week projects</li>
+            <li><a href="/pricing/#extras">All extras and prices</a></li>
             <li><span class="lh-tip">Your ideas<span class="lh-tip-box"><strong>Your ideas</strong>We are family-oriented and always welcome constructive thoughts and honest feedback. If you have something in mind that could help us build a long-term partnership — please don't hesitate to share your idea!</span></span></li>
           </ul>
           <a href="/contact/" class="pricing-cta">Contact us now</a>
