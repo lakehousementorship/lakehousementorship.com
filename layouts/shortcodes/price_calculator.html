@@ -3,6 +3,7 @@
 <div class="price-calc" id="calculator"
      data-hourly="{{ $p.hourly }}"
      data-family-hourly="{{ $p.family_hourly }}"
+     data-travel-hourly="{{ $p.travel_hourly }}"
      data-sibling-discount="{{ $p.sibling_discount }}"
      data-online-hourly="{{ $p.online_hourly }}"
      data-online-package="{{ $p.online_package }}"
@@ -12,14 +13,16 @@
 
   <div class="price-calc-controls">
     <fieldset class="price-calc-group">
-      <legend>Format</legend>
+      <legend>Where</legend>
       <div class="price-calc-options">
-        <label><input type="radio" name="pc-format" value="inperson" checked><span>In person at the workshop</span></label>
+        <label><input type="radio" name="pc-format" value="workshop" checked><span>In person at the workshop</span></label>
+        <label><input type="radio" name="pc-format" value="home"><span>Easy Start at your place</span></label>
         <label><input type="radio" name="pc-format" value="online"><span>Online</span></label>
       </div>
+      <p class="price-calc-hint" data-pc-show="home" hidden>I come to your home or to a public spot such as a library. A gentle way to begin before visiting the workshop.</p>
     </fieldset>
 
-    <fieldset class="price-calc-group" data-pc-show="inperson">
+    <fieldset class="price-calc-group" data-pc-show="workshop home">
       <legend>Who is coming</legend>
       <div class="price-calc-options">
         <label><input type="radio" name="pc-kids" value="one" checked><span>One child</span></label>
@@ -28,7 +31,7 @@
       </div>
     </fieldset>
 
-    <fieldset class="price-calc-group" data-pc-show="inperson">
+    <fieldset class="price-calc-group" data-pc-show="workshop home">
       <legend>Session length</legend>
       <div class="price-calc-options">
         <label><input type="radio" name="pc-hours-inperson" value="2" checked><span>2 hours</span></label>
@@ -46,7 +49,7 @@
       </div>
     </fieldset>
 
-    <fieldset class="price-calc-group" data-pc-show="inperson">
+    <fieldset class="price-calc-group" data-pc-show="workshop home">
       <legend>How often</legend>
       <div class="price-calc-options">
         <label><input type="radio" name="pc-freq-inperson" value="once"><span>Just one session</span></label>
@@ -78,7 +81,7 @@
     </fieldset>
     {{ end }}
 
-    <label class="price-calc-check" data-pc-show="both">
+    <label class="price-calc-check" data-pc-show="all">
       <input type="checkbox" id="pc-founding">
       <span>Founding family offer: {{ mul $p.founding_discount 100 }}% off the first month's tuition</span>
     </label>
@@ -98,7 +101,7 @@
   if (!root) { return; }
   var d = root.dataset;
   var P = {
-    hourly: +d.hourly, family: +d.familyHourly, sibling: +d.siblingDiscount,
+    hourly: +d.hourly, family: +d.familyHourly, travel: +d.travelHourly, sibling: +d.siblingDiscount,
     online: +d.onlineHourly, pkg: +d.onlinePackage, pkgSessions: +d.onlinePackageSessions,
     pkgHours: +d.onlinePackageHours, founding: +d.foundingDiscount
   };
@@ -112,20 +115,23 @@
   // Pure calculation: options in, numbers and labels out.
   function estimate(o) {
     var r = { sessionLabel: 'Per session', packageSaving: 0, each: false };
+    // At the family's place the hourly rate is higher by the travel amount; discounts apply to that rate.
+    var travel = o.format === 'home' ? P.travel : 0;
+    var where = travel ? ' at your place' : '';
     if (o.format === 'online') {
       r.rate = money(P.online) + ' per hour';
       r.tuition = P.online * o.hours;
     } else if (o.kids === 'together') {
-      r.rate = money(P.family) + ' per hour for both children';
-      r.tuition = P.family * o.hours;
+      r.rate = money(P.family + travel) + ' per hour for both children' + where;
+      r.tuition = (P.family + travel) * o.hours;
     } else if (o.kids === 'separate') {
-      r.rate = money(P.hourly) + ' per hour, ' + Math.round(P.sibling * 100) + '% off for the second child';
-      r.tuition = P.hourly * o.hours * (2 - P.sibling);
+      r.rate = money(P.hourly + travel) + ' per hour' + where + ', ' + Math.round(P.sibling * 100) + '% off for the second child';
+      r.tuition = (P.hourly + travel) * o.hours * (2 - P.sibling);
       r.sessionLabel = 'Per pair of sessions';
       r.each = true;
     } else {
-      r.rate = money(P.hourly) + ' per hour';
-      r.tuition = P.hourly * o.hours;
+      r.rate = money(P.hourly + travel) + ' per hour' + where;
+      r.tuition = (P.hourly + travel) * o.hours;
     }
 
     // Extras: per hour and per session ones repeat with every session; "once" ones are charged one time.
@@ -176,9 +182,10 @@
 
   function update() {
     var format = checked('pc-format');
+    var group = format === 'online' ? 'online' : 'inperson';
     root.querySelectorAll('[data-pc-show]').forEach(function (el) {
       var show = el.getAttribute('data-pc-show');
-      el.hidden = show !== 'both' && show !== format;
+      el.hidden = show !== 'all' && show.split(' ').indexOf(format) === -1;
     });
 
     var addons = [];
@@ -191,8 +198,8 @@
     var r = estimate({
       format: format,
       kids: checked('pc-kids'),
-      hours: +checked('pc-hours-' + format),
-      freq: checked('pc-freq-' + format),
+      hours: +checked('pc-hours-' + group),
+      freq: checked('pc-freq-' + group),
       founding: root.querySelector('#pc-founding').checked,
       addons: addons
     });

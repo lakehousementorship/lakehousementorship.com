@@ -2,7 +2,7 @@
 <ul class="addons-list">
   {{ range site.Params.pricing.addons }}
   <li>
-    <strong>{{ .name }}</strong> — <b>+${{ .price }}{{ if eq .unit "hour" }} per hour{{ else if eq .unit "session" }} per session{{ else }}, one time{{ end }}</b>{{ if eq .formats "inperson" }} <span class="addons-scope">(in-person families)</span>{{ end }}<br/>
+    <strong>{{ .name }}</strong> — <b>+${{ .price }}{{ if eq .unit "hour" }} per hour{{ else if eq .unit "session" }} per session{{ else }}, one time{{ end }}</b>{{ if eq .formats "workshop" }} <span class="addons-scope">(workshop sessions)</span>{{ else if ne .formats "all" }} <span class="addons-scope">(in-person families)</span>{{ end }}<br/>
     {{ .note }}
   </li>
   {{ end }}

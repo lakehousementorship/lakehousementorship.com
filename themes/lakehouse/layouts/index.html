@@ -273,6 +273,7 @@
         <div class="pricing-body">
           <ul>
             <li><span class="lh-tip">Family Sessions<span class="lh-tip-box"><strong>Family Sessions</strong>Two siblings sharing one session: <b>$100/hour</b> for both. <br/>Separate sessions for a second child: <b>15% off</b>.</span></span></li>
+            {{ with site.Params.pricing }}<li><span class="lh-tip">Easy Start at your place<span class="lh-tip-box"><strong>Easy Start at your place</strong>A session at your home or a public spot such as a library, instead of the workshop. A gentle way to begin. <br/><b>${{ add .hourly .travel_hourly }} per hour</b> — a 4-hour session comes to ${{ mul 4 (add .hourly .travel_hourly) }}.</span></span></li>{{ end }}
             {{ range where site.Params.pricing.addons "featured" true }}
             <li><span class="lh-tip">{{ .name }}<span class="lh-tip-box"><strong>{{ .name }}</strong>{{ .note }} <br/><b>+${{ .price }}{{ if eq .unit "hour" }} per hour{{ else if eq .unit "session" }} per session{{ else }}, one time{{ end }}</b></span></span></li>
             {{ end }}

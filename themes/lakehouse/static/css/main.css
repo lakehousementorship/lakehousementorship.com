@@ -1492,6 +1492,12 @@ input:valid {
   color: var(--color-text-light);
 }
 
+.price-calc-hint {
+  margin: 0.6rem 0 0;
+  font-size: 0.88rem;
+  color: var(--color-text-light);
+}
+
 .price-calc-extras {
   display: grid;
   gap: 0.55rem;

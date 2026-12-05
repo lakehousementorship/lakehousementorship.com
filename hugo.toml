@@ -22,6 +22,7 @@ disableKinds = ['taxonomy', 'term']
 [params.pricing]
   hourly = 75                  # in person, one child, per hour
   family_hourly = 100          # in person, two siblings in one session, per hour for both
+  travel_hourly = 25           # Easy Start at your place: added to the hourly rate when I come to the family
   sibling_discount = 0.15      # second child in separate sessions
   online_hourly = 100          # online, per hour
   online_package = 1500        # online monthly package
@@ -31,22 +32,14 @@ disableKinds = ['taxonomy', 'term']
 
   # Optional paid extras. Shown in the calculator, on the pricing page, and (featured ones) on the home page.
   #   unit:    "hour" = added to every hour, "session" = added to every session, "once" = charged one time
-  #   formats: "inperson" or "both"
-  [[params.pricing.addons]]
-    id = "easy-start"
-    name = "Easy Start at your place"
-    price = 25
-    unit = "hour"
-    formats = "inperson"
-    featured = true
-    note = "A session at your home or a public spot such as a library, instead of the workshop. A gentle way to begin: a 4-hour Easy Start session comes to $400."
-
+  #   formats: where the extra is offered: "workshop", "home" (Easy Start at your place), "online",
+  #            several separated by spaces, or "all"
   [[params.pricing.addons]]
     id = "highlights"
     name = "Session highlight video"
     price = 20
     unit = "session"
-    formats = "inperson"
+    formats = "workshop"
     featured = true
     note = "A short video of the best moments of the session, picked out from the workshop cameras. Recorded only with your written consent."
 
@@ -55,7 +48,7 @@ disableKinds = ['taxonomy', 'term']
     name = "Online check-in between sessions"
     price = 40
     unit = "session"
-    formats = "inperson"
+    formats = "workshop home"
     featured = false
     note = "A 30-minute video call between workshop sessions to get unstuck or plan the next step. A parent is welcome to join."
 
@@ -64,7 +57,7 @@ disableKinds = ['taxonomy', 'term']
     name = "Take-home starter kit"
     price = 60
     unit = "once"
-    formats = "inperson"
+    formats = "workshop home"
     featured = true
     note = "A kit of parts and basic tools matched to the class, so your child can keep building at home."
 
@@ -73,7 +66,7 @@ disableKinds = ['taxonomy', 'term']
     name = "End-of-course portfolio"
     price = 75
     unit = "once"
-    formats = "both"
+    formats = "all"
     featured = true
     note = "A designed PDF of the whole course: photos, project write-ups, and the skills covered. Handy for a homeschool evaluation."
 
@@ -82,7 +75,7 @@ disableKinds = ['taxonomy', 'term']
     name = "Progress Tracker App"
     price = 50
     unit = "once"
-    formats = "both"
+    formats = "all"
     featured = false
     note = "A digital dashboard with updates and photos for the length of a package."
 
@@ -91,7 +84,7 @@ disableKinds = ['taxonomy', 'term']
     name = "Home network check-up"
     price = 200
     unit = "once"
-    formats = "inperson"
+    formats = "workshop home"
     featured = false
     note = "A one-time visit to review your home Wi-Fi, router, cameras, and kids' devices, with a written list of fixes."
 

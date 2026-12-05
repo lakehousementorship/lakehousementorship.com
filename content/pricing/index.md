@@ -21,7 +21,7 @@ There are no contracts and no long-term commitments. Start small, and continue o
 
 ## Estimate Your Cost
 
-Pick what fits your family and see what a session and a month would cost.
+Pick where, who, and how often, and see what a session and a month would cost.
 
 {{< price_calculator >}}
 
@@ -87,6 +87,8 @@ For families who aren't local to central Florida or want a lighter touch, the on
 <img src="/images/pricing-custom.svg" alt="Custom Packages — flexible plans for every family" class="content-illustration" loading="lazy">
 
 Have something specific in mind? Every family is different, and I'm happy to design a custom mentorship plan that fits your needs and schedule.
+
+**Easy Start at your place:** not ready to come to the workshop yet? I can come to your home or to a public spot such as a library. <b>$100 per hour</b> for one child, <b>$125 per hour</b> for two siblings together; a 4-hour Easy Start session is $400.
 
 **Sibling Bundle:** <b>15% off</b> separate sessions for a second child from the same family. Siblings who share one session use the family rate above: <b>$100 per hour for both</b>.
 
