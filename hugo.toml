@@ -41,7 +41,7 @@ disableKinds = ['taxonomy', 'term']
     unit = "session"
     formats = "workshop"
     featured = true
-    note = "A short video of the best moments of the session, picked out from the workshop cameras. Recorded only with your written consent."
+    note = "A short video of the best moments of the session, cut from the session recordings. For your family only; never published."
 
   [[params.pricing.addons]]
     id = "check-in"
