@@ -61,7 +61,7 @@ While tech is my primary domain, mentorship at the lakehouse goes far beyond cod
 
 ## The Lakehouse
 
-Our home on the lake in Clermont, FL isn't just a location — it's part of the experience. A peaceful setting where creativity flows naturally, distractions fade away, and young minds can focus on what truly matters. Projects at the workbench, jam sessions by the water, conversations that spark lifelong curiosity.
+Our home on the lake in Clermont, FL isn't just a location — it's part of the experience. A peaceful setting where creativity flows naturally, distractions fade away, and young minds can focus on what truly matters. Projects at the workbench, jam sessions with a view of the lake, conversations that spark lifelong curiosity.
 
 ---
 

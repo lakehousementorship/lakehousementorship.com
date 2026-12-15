@@ -45,16 +45,17 @@ Inviting a new adult into your child's life is a big decision, and you should fe
 - Power tools, soldering irons, and anything hot, sharp, or fast are used only under my direct, hands-on supervision. Some tools I operate myself while your child watches, depending on age and experience.
 - Welding and metal cutting are offered only to students 14 and older, with a parent's written permission, in full protective gear, and with me at their side the whole time.
 - Electrical wiring is practiced on a bench-top training board, never on live household wiring.
-- Concentrated pool chemicals are handled by me only; students test the water and do the math.
-- Cars are lifted and set on stands by me only, and the electric car's high-voltage system is looked at, never opened.
+- Pool chemicals are handled by me only. I take the water sample, and students test it and do the math at the workbench.
+- The cars are for demonstration only. I do any work on them while students watch, and students do their hands-on work on car parts at the workbench. The electric car's high-voltage system is never opened.
 - Drones are flown outdoors, away from people, and only with your permission.
 - Nobody is ever pushed to use a tool they're not comfortable with.
 - A fire extinguisher and a first-aid kit are always within reach.
 
-## The Lake and Outdoors
+## The Pool and the Lake
 
-- Water activities happen only with a parent's explicit permission, with life jackets, and with an adult right there the whole time.
-- Otherwise the lake is simply the view from the workshop.
+- There are no water activities: no swimming, boating, or wading.
+- The pool and the lake are off limits during sessions. Students stay in the workshop and the areas I show them.
+- The lake is simply the view from the workshop.
 
 ## Online and Tech Safety
 

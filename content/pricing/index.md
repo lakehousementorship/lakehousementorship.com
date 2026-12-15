@@ -55,7 +55,7 @@ Pick where, who, and how often, and see what a session and a month would cost.
 For kids who want to go deep on a bigger build — a drone from scratch, a piece of furniture, a recorded song. Parents are welcome for all or any part of the day.
 
 - **Full-day immersion** — 8 hours including structured project time, exploratory tinkering, meals, and genuine conversation.
-- **Lake time** — outdoor breaks and lake activities, only with your permission.
+- **Outdoor breaks** — time outside in the yard between work blocks.
 - **Everything from Workshop Sessions** — custom project, session notes with photos, support between sessions.
 
 ---

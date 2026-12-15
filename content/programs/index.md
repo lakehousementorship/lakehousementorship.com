@@ -144,10 +144,10 @@ Students build a small smart-home system with Home Assistant and a small solar p
 
 ### Engines and Vehicles: Gas, Electric and Robotic {#engines}
 
-Students learn how vehicles work and how to care for them on three real machines: a Pontiac Firebird, a Tesla Model 3, and a robot lawn mower. Cars are lifted by the mentor only, and the electric car's high-voltage system is looked at, never opened.
+Students learn how vehicles work and how to care for them with three real machines: a Pontiac Firebird, a Tesla Model 3, and a robot lawn mower. The mentor demonstrates on the cars, and students do the hands-on work on real car parts at the workbench. The electric car's high-voltage system is never opened.
 
-- **Students learn:** the four-stroke engine, fuel, air and spark, checking fluids and reading a maintenance schedule, wheels, tires and brakes, the 12-volt electrical system, how an electric car differs from a gasoline car and what each costs per mile, how a self-driving mower senses and finds its way
-- **Example projects:** a fluid and tire inspection, a wheel removed and refitted to the correct torque, a cost-per-mile comparison of gas and electric, a service plan for the family car
+- **Students learn:** the four-stroke engine, fuel, air and spark, what each fluid does and how to read a maintenance schedule, wheels, tires and brakes, the 12-volt electrical system, how an electric car differs from a gasoline car and what each costs per mile, how a self-driving mower senses and finds its way
+- **Example projects:** a tire and brake report, wheel nuts tightened in the right order to the right torque on a bench fixture, a cost-per-mile comparison of gas and electric, a service plan for the family car
 
 ---
 
@@ -189,7 +189,7 @@ Students rebuild machines that changed history and find out why they worked. We 
 - Network lab: routers, switches, Wi-Fi access points, IP cameras and a video recorder
 - Smart-home system (Home Assistant), sensors, solar panels and batteries
 - Electrical training board, plumbing and irrigation parts
-- A Pontiac Firebird, a Tesla Model 3, and a robot lawn mower for hands-on mechanics
+- A Pontiac Firebird and a Tesla Model 3 for demonstrations, car parts for bench work, and a robot lawn mower
 - Drone kits, a flight simulator, and robot parts
 - Cameras, microphones, lights, and a streaming setup
 - Guitars, piano and recording equipment
