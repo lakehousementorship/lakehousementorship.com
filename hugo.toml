@@ -22,7 +22,7 @@ disableKinds = ['taxonomy', 'term']
   # Conversion label for a sent contact form. Create a "Submit lead form" conversion
   # in Google Ads and paste the part after the slash of its send_to value
   # ("AW-18630370660/AbCdEf..." -> "AbCdEf..."). While empty, no conversion is reported.
-  google_ads_lead_label = ""
+  google_ads_lead_label = "AW-18630370660/PkWvCMWK39gdEOTK07NF"
 
 # Rates used by the price calculator (layouts/shortcodes/price_calculator.html).
 # The text of the pricing pages states the same numbers; change both together.
