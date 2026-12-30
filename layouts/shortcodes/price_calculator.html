@@ -8,8 +8,7 @@
      data-online-hourly="{{ $p.online_hourly }}"
      data-online-package="{{ $p.online_package }}"
      data-online-package-sessions="{{ $p.online_package_sessions }}"
-     data-online-package-hours="{{ $p.online_package_hours }}"
-     data-founding-discount="{{ $p.founding_discount }}">
+     data-online-package-hours="{{ $p.online_package_hours }}">
 
   <div class="price-calc-controls">
     <fieldset class="price-calc-group">
@@ -80,11 +79,6 @@
       </div>
     </fieldset>
     {{ end }}
-
-    <label class="price-calc-check" data-pc-show="all">
-      <input type="checkbox" id="pc-founding">
-      <span>Founding family offer: {{ mul $p.founding_discount 100 }}% off the first month's tuition</span>
-    </label>
   </div>
 
   <div class="price-calc-result" aria-live="polite">
@@ -103,7 +97,7 @@
   var P = {
     hourly: +d.hourly, family: +d.familyHourly, travel: +d.travelHourly, sibling: +d.siblingDiscount,
     online: +d.onlineHourly, pkg: +d.onlinePackage, pkgSessions: +d.onlinePackageSessions,
-    pkgHours: +d.onlinePackageHours, founding: +d.foundingDiscount
+    pkgHours: +d.onlinePackageHours
   };
   var PER_MONTH = { once: 0, biweekly: 2, weekly: 4, twice: 8 };
 
@@ -152,15 +146,6 @@
       monthTuition = P.pkg;
     }
     r.perMonth = monthTuition === null ? null : monthTuition + r.extrasPerSession * r.sessions;
-
-    // The founding offer discounts tuition only.
-    if (o.founding) {
-      r.discounted = monthTuition === null
-        ? r.tuition * (1 - P.founding) + r.extrasPerSession
-        : monthTuition * (1 - P.founding) + r.extrasPerSession * r.sessions;
-    } else {
-      r.discounted = null;
-    }
     return r;
   }
 
@@ -200,7 +185,6 @@
       kids: checked('pc-kids'),
       hours: +checked('pc-hours-' + group),
       freq: checked('pc-freq-' + group),
-      founding: root.querySelector('#pc-founding').checked,
       addons: addons
     });
 
@@ -219,9 +203,6 @@
         ? 'Per month (' + r.sessions + '-session package, saves ' + money(r.packageSaving) + ')'
         : 'Per month (' + r.sessions + (r.each ? ' sessions each)' : ' sessions)');
       line(list, term, money(r.perMonth));
-    }
-    if (r.discounted !== null) {
-      line(list, r.perMonth === null ? 'This session with the founding offer' : 'First month with the founding offer', money(r.discounted));
     }
     if (r.extrasOnce) {
       line(list, 'One-time extras', money(r.extrasOnce));

@@ -1,7 +1,7 @@
 ---
 title: "Programs"
 subtitle: "Hands-on classes families can choose from, each adapted to the child"
-description: "Lakehouse Mentorship classes for ages 11-17, held in person in Clermont, FL: 3D printing, CNC and laser, electronics, robotics, drones, programming, game development, cyber defense, AI literacy, woodworking and metalwork, home maintenance, engines and vehicles, video production, music, and more."
+description: "Lakehouse Mentorship classes for ages 11-17, held in person in Clermont, FL: 3D printing, CNC and laser, electronics, robotics, drones, programming, game development, cyber defense, AI literacy, woodworking and metalwork, home maintenance, engines and vehicles, video production, music, project management, and more."
 ---
 
 Each program is a series of hands-on project sessions, taught one-on-one or with siblings together. Students are ages 11-17. The pace and the projects are adapted to each child, and programs can be combined.
@@ -13,6 +13,7 @@ Each program is a series of hands-on project sessions, taught one-on-one or with
 - **Software and systems:** [Programming Fundamentals](#programming) · [Game and App Development](#game-development) · [Linux and Home Server](#linux-server) · [Cyber Defense and Home Networks](#cyber-defense) · [AI Literacy](#ai-literacy)
 - **Home and machines:** [Home Maintenance](#home-maintenance) · [Smart Home and Solar Power](#smart-home) · [Engines and Vehicles](#engines)
 - **Media, music, and history:** [Video Production and Streaming](#video) · [Music](#music) · [History of Technology Lab](#history-lab)
+- **Leadership and management:** [Project Lead](#project-lead), a custom option where your child runs a real project as its executive
 
 ---
 
@@ -173,6 +174,22 @@ Students rebuild machines that changed history and find out why they worked. We 
 
 - **Students learn:** how levers, ciphers, the telegraph, navigation instruments, engines, wings, radio, and early computers worked, building a working model and measuring it, changing one thing in an experiment, connecting an invention to the events it shaped
 - **Example projects:** a tabletop trebuchet that throws a ping-pong ball, a cipher wheel and a cracked message, a telegraph line between rooms, a museum exhibit of the student's own models
+
+---
+
+## Leadership and Management
+
+### Project Lead: Executive Management Training {#project-lead}
+
+In this program your child practices what an executive does, on a real project of their own. The student brings an idea for a device or a piece of software, pitches it to me as to a contractor, agrees on the scope, the budget, and the deadline, and then leads the project while I do the engineering. It teaches what a manager does: explaining what you want, deciding what matters most, and working with the people who build it. It suits a student with a real project and a real deadline.
+
+- **Students learn:** pitching an idea and answering hard questions, turning an idea into written requirements and goals that can be measured, reading an estimate and negotiating scope, price and deadline within a budget, setting milestones, telling from a report whether the work is on track, deciding what to cut when time or money runs short, checking finished work against what was agreed
+- **How it works:** a pitch session, then a written scope and estimate, then the build with a photo report every working day and a weekly review led by the student, then testing against the goals, a handover, and a look back at how the project went. The student can also build parts of it with me in regular sessions.
+- **Example projects:** a working prototype of the student's invention, a sensor rig for an experiment, an app or a game the student designed
+
+**Price:** this is a custom option, so it is not priced like the classes above. The price depends on the complexity of the project, and you get a written estimate after the first session. See [Custom Packages](/pricing/#project-lead).
+
+Good to know: these are often experimental prototypes, so I promise the work and honest reports, not that an experiment will succeed. My reports state plainly who did which part; if the project is for a competition or a school assignment, please check its rules on outside help.
 
 ---
 

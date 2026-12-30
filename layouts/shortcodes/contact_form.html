@@ -115,6 +115,12 @@ document.querySelectorAll("form").forEach((f) => {
             <p><strong>Message:</strong> <pre style="overflow:auto;">${escape(body)}</pre></p>
         `;
         f.reset();
+        {{- with site.Params.google_ads_id }}{{ $id := . }}{{ with site.Params.google_ads_lead_label }}
+        // Report the sent form to Google Ads as a lead (no form data is sent)
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', { send_to: {{ printf "%s/%s" $id . }} });
+        }
+        {{- end }}{{ end }}
         const button = f.querySelector('button[type="submit"]');
         button.disabled = false
         button.textContent = 'Submit'

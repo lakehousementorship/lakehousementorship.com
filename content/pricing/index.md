@@ -92,6 +92,8 @@ Have something specific in mind? Every family is different, and I'm happy to des
 
 **Sibling Bundle:** <b>15% off</b> separate sessions for a second child from the same family. Siblings who share one session use the family rate above: <b>$100 per hour for both</b>.
 
+<span id="project-lead"></span>**Project Lead (executive management training):** your child runs a real project as its executive: pitches the idea, agrees on the scope, the budget, and the deadline, and manages the build while I do the engineering. You get a progress report with photos every working day and a weekly review led by your child. The price depends on the complexity of the project. It starts with one paid pitch session, after which you get a written estimate, and the build is covered by a separate project agreement. This work is paid directly by the family and is not billed to an education scholarship. [More about Project Lead](/programs/#project-lead).
+
 **Examples of custom arrangements:**
 - Weekend workshops (Saturday intensives)
 - Multi-week focused programs (e.g., "Build a drone from scratch in 3 weeks")
@@ -105,7 +107,7 @@ Everything a family needs is already in the hourly rate. Staying for sessions, s
 
 {{< addons_list >}}
 
-You can add any of these in the [calculator](#calculator) above. The founding family offer applies to tuition.
+You can add any of these in the [calculator](#calculator) above.
 
 ---
 
@@ -114,18 +116,6 @@ You can add any of these in the [calculator](#calculator) above. The founding fa
 Lakehouse Mentorship works well alongside home education: sessions can happen on weekday mornings or afternoons, projects follow your child's interests rather than a fixed curriculum, and the notes and photos from each session can go straight into your portfolio.
 
 Using a Florida education scholarship, such as Step Up For Students? Let me know when you reach out. I'm happy to provide itemized invoices, program descriptions, and whatever documentation your scholarship organization asks for.
-
----
-
-## Founding Family Offer
-
-<img src="/images/pricing-founding.svg" alt="Founding Family Offer — 20% off for early families" class="content-illustration" loading="lazy">
-
-**The first families to join get 20% off their first month or week.**
-
-Being a founding family means more than a discount — it means you're shaping this program alongside me. Your feedback, your child's experience, and your family's input will directly influence how Lakehouse Mentorship grows.
-
-[**Claim your founding family spot →**](/contact/)
 
 ---
 

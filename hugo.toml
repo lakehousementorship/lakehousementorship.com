@@ -16,6 +16,13 @@ disableKinds = ['taxonomy', 'term']
   footer_description = "Hands-on, one-on-one mentorship that blends tech, making, and life skills — with parents always welcome. Based at a lakehouse workshop in Clermont, FL."
   # Set to true once there are real testimonials to show on the home page
   show_feedback = false
+  # Google Ads tag (gtag.js). Loaded on every page of the production build only,
+  # never by `hugo server`. Leave empty to switch the tag off.
+  google_ads_id = "AW-18630370660"
+  # Conversion label for a sent contact form. Create a "Submit lead form" conversion
+  # in Google Ads and paste the part after the slash of its send_to value
+  # ("AW-18630370660/AbCdEf..." -> "AbCdEf..."). While empty, no conversion is reported.
+  google_ads_lead_label = ""
 
 # Rates used by the price calculator (layouts/shortcodes/price_calculator.html).
 # The text of the pricing pages states the same numbers; change both together.
@@ -28,7 +35,6 @@ disableKinds = ['taxonomy', 'term']
   online_package = 1500        # online monthly package
   online_package_sessions = 8  # sessions in the package (2 per week)
   online_package_hours = 2     # length of a package session
-  founding_discount = 0.20     # founding family offer, first month's tuition
 
   # Optional paid extras. Shown in the calculator, on the pricing page, and (featured ones) on the home page.
   #   unit:    "hour" = added to every hour, "session" = added to every session, "once" = charged one time

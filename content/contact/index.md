@@ -1,7 +1,7 @@
 ---
 title: "Get Started"
 subtitle: "Let's see if Lakehouse Mentorship is right for your family"
-description: "Contact Sergei Parshev to learn more about Lakehouse Mentorship. Schedule an intro call, ask questions, or claim your founding family spot."
+description: "Contact Sergei Parshev to learn more about Lakehouse Mentorship. Schedule an intro call or ask questions."
 ---
 
 ## The First Step Is a Conversation
